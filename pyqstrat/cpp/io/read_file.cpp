@@ -160,7 +160,7 @@ read_file(PyObject* self, PyObject* args, PyObject* kwargs) {
     char* filename = NULL;
     PyObject* _col_indices = NULL;
     PyObject* _dtypes = NULL;
-    char* separator = NULL;
+    const char* separator = ",";
     int skip_rows = 1;
     int max_rows = 0;
     
@@ -298,7 +298,7 @@ parse_datetimes(PyObject* self, PyObject* args) {
         ::time_t event_time = ::time_to_epoch(&tm, 0);
         output[i] = event_time;
     }
-    PyObject* arr = create_np_array("M8[s]", &output);
+    PyObject* arr = create_np_array("M8[s]", new vector<int64_t>(output.begin(), output.end()));
     return arr;
 }
 
